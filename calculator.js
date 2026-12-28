@@ -109,7 +109,7 @@ operatorButtons.forEach(button => {
 
 function calculate() {
     // Nothing to do without a pending operation
-  Instinct: if (operator === null || previousValue === "") {
+  if (operator === null || previousValue === "") {
         return;
     }
 
@@ -242,7 +242,7 @@ document.addEventListener("keydown", function(event) {
         calculate();
     } else if (key === "Escape") {
         clearCalculator();
- Instinct: } else if (key === "Backspace") {
+ } else if (key === "Backspace") {
         backspace();
     } else {
         return;
