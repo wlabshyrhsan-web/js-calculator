@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 01 - Interactive Calculator | Week 08</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0f0f1a;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-bottom: 3px solid #ffc107;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .header img { width: 50px; height: 50px; border-radius: 10px; object-fit: contain; background: #fff; padding: 3px; }
+        .header .title-area h1 { font-size: 1.4rem; font-weight: 700; color: #ffc107; }
+        .header .title-area p { font-size: 0.85rem; color: #aaa; }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .calculator {
+            background: #1a1a2e;
+            border-radius: 20px;
+            padding: 25px;
+            width: 340px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 40px rgba(255,193,7,0.05);
+            border: 1px solid rgba(255,193,7,0.1);
+        }
+
+        .calc-title {
+            text-align: center;
+            color: #ffc107;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .display {
+            background: #0f0f1a;
+            border: 1px solid rgba(255,193,7,0.2);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            text-align: right;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+
+        .display .previous {
+            font-size: 0.85rem;
+            color: #666;
+            min-height: 20px;
+        }
+
+        .display .current {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #fff;
+            word-break: break-all;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 18px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.15s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-number {
+            background: #2a2a3e;
+            color: #fff;
+        }
+        .btn-number:hover { background: #3a3a4e; }
+
+        .btn-operator {
+            background: rgba(255,193,7,0.15);
+        color: #ffc107;
+        }
+        .btn-operator:hover { background: rgba(255,193,7,0.25); }
+        .btn-operator.active {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .btn-clear {
+            background: rgba(244,67,54,0.15);
+            color: #f44336;
+        }
+        .btn-clear:hover { background: rgba(244,67,54,0.25); }
+
+        .btn-equals {
+            background: #ffc107;
+            color: #000;
+            grid-column: span 2;
+        }
+        .btn-equals:hover { background: #ffca2c; }
+
+        .btn-zero {
+            grid-column: span 2;
+        }
+
+        .instructions {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255,193,7,0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255,193,7,0.1);
+        }
+        .instructions h3 {
+            color: #ffc107;
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+        .instructions p {
+            font-size: 0.78rem;
+            color: #888;
+            line-height: 1.5;
+        }
+        .instructions kbd {
+            background: #2a2a3e;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+            color: #555;
+            font-size: 0.85rem;
+            background: #0a0a14;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <img src="https://alaqsa.edu.ps/site/MainPage/Resources/img/logo.png" alt="Al-Aqsa University">
+    <div class="title-area">
+        <h1>Task 01 - Interactive Calculator</h1>
+        <p>Week 08 &mdash; JavaScript Basics</p>
+    </div>
+</div>
+
+<div class="main-content">
+    <div>
+        <div class="calculator">
+            <div class="calc-title">JavaScript Calculator</div>
+
+            <div class="display" id="display">
+                <div class="previous" id="previousDisplay"></div>
+                <div class="current" id="currentDisplay">0</div>
+            </div>
+
+            <div class="buttons">
+                <button class="btn btn-clear" id="clearBtn">C</button>
+                <button class="btn btn-clear" id="backspaceBtn">&#9003;</button>
+                <button class="btn btn-operator" data-operator="%">%</button>
+                <button class="btn btn-operator" data-operator="/">&#247;</button>
+
+                <button class="btn btn-number" data-number="7">7</button>
+                <button class="btn btn-number" data-number="8">8</button>
+                <button class="btn btn-number" data-number="9">9</button>
+                <button class="btn btn-operator" data-operator="*">&#215;</button>
+
+                <button class="btn btn-number" data-number="4">4</button>
+                <button class="btn btn-number" data-number="5">5</button>
+                <button class="btn btn-number" data-number="6">6</button>
+                <button class="btn btn-operator" data-operator="-">&#8722;</button>
+
+                <button class="btn btn-number" data-number="1">1</button>
+                <button class="btn btn-number" data-number="2">2</button>
+                <button class="btn btn-number" data-number="3">3</button>
+                <button class="btn btn-operator" data-operator="+">+</button>
+                <button class="btn btn-number btn-zero" data-number="0">0</button>
+                <button class="btn btn-number" data-number=".">.</button>
+                <button class="btn btn-equals" id="equalsBtn">=</button>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>Keyboard Shortcuts</h3>
+            <p>
+                Use <kbd>0-9</kbd> for numbers, <kbd>+ - * /</kbd> for operators,
+                <kbd>Enter</kbd> or <kbd>=</kbd> to calculate,
+                <kbd>Escape</kbd> to clear, <kbd>Backspace</kbd> to delete.
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="footer">
+    Al-Aqsa University &mdash; Web Development 1
+</div>
+
+<script src="calculator.js"></script>
+</body>
+</html>
